@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rate Limiter Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>⚡ Rate Limiter Dashboard</h1>
+            <p class="subtitle">Test your rate limiting in real-time</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel: Test Interface -->
+            <div class="left-panel">
+                <section class="card">
+                    <h2>🧪 Test Request</h2>
+                    
+                    <!-- User ID Input -->
+                    <div class="form-group">
+                        <label for="userId">User ID</label>
+                        <input 
+                            type="text" 
+                            id="userId" 
+                            placeholder="e.g., user123"
+                            value="user123"
+                            class="input-field"
+                        >
+                    </div>
+
+                    <!-- Send Request Button -->
+                    <button id="sendBtn" class="btn btn-primary" onclick="sendRequest()">
+                        📤 Send Request
+                    </button>
+
+                    <!-- Rapid Requests -->
+                    <div class="rapid-section">
+                        <p class="section-label">Rapid Testing</p>
+                        <div class="button-group">
+                            <button class="btn btn-secondary" onclick="sendMultiple(5)">
+                                Send 5 Rapid
+                            </button>
+                            <button class="btn btn-secondary" onclick="sendMultiple(10)">
+                                Send 10 Rapid
+                            </button>
+                            <button class="btn btn-danger" onclick="resetUser()">
+                                🔄 Reset User
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Response Display -->
+                <section class="card">
+                    <h2>📊 Response</h2>
+                    <div id="responseBox" class="response-box">
+                        <p class="placeholder">Make a request to see the response...</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Panel: Status & History -->
+            <div class="right-panel">
+                <!-- Status Card -->
+                <section class="card">
+                    <h2>📈 Status</h2>
+                    <div class="status-grid">
+                        <div class="status-item">
+                            <span class="status-label">Max Requests</span>
+                            <span class="status-value">5</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Time Window</span>
+                            <span class="status-value">1 sec</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Remaining</span>
+                            <span class="status-value" id="remainingValue">-</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Reset In</span>
+                            <span class="status-value" id="resetValue">-</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Statistics Card -->
+                <section class="card">
+                    <h2>📊 Statistics</h2>
+                    <div id="statsBox" class="stats-box">
+                        <div class="stat-row">
+                            <span>Total Requests</span>
+                            <span id="totalRequests">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Allowed</span>
+                            <span id="allowedCount" class="stat-allowed">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Blocked</span>
+                            <span id="blockedCount" class="stat-blocked">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Block Rate</span>
+                            <span id="blockRate">0%</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Request History -->
+                <section class="card">
+                    <h2>📜 Recent Requests</h2>
+                    <div id="historyBox" class="history-box">
+                        <p class="placeholder">No requests yet...</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Rate Limiter Service | 5 requests per 1 second</p>
+            <p class="footer-info">
+                🟢 Running on Redis localhost | 
+                <span id="serverStatus">Checking...</span>
+            </p>
+        </footer>
+    </div>
+
+    <script src="client.js"></script>
+</body>
+</html>
